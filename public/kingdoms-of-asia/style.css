@@ -5,6 +5,7 @@
     --color-orange-dark: #C96800;
     --color-orange-light: #FBB874;
     --color-cream: #FEF3E9;
+    --color-cream-dark: #FBEEE3;
     --color-green: #A1C04C;
 
     /* ---------- Colors: neutrals ---------- */
@@ -26,6 +27,7 @@
 
     /* ---------- Typography ---------- */
     --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-imprima: 'Imprima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
     /* ---------- Spacing ---------- */
     --space-xs: 0.5rem;   /* 8px */
@@ -185,7 +187,6 @@ img {
     grid-area: actions;
     justify-self: end;
     align-self: end;
-    margin-top: var(--space-md);   /* clears the "English" picker above */
     display: flex;
     align-items: center;
     gap: 10px;
@@ -239,21 +240,8 @@ img {
     height: 43px;
 }
 
-.language-picker--header {
-    position: absolute;
-    top: 5px;
-    right: var(--space-sm);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
 
-.language-picker--header .language-select {
-    border: 0;
-    background: none;
-    font: 600 18px var(--font-inter);
-    cursor: pointer;
-}
+
 /* ----------------------------------------------------------------------------Main Landing Page-------------------------------------------------------------------------------- */
 
 /* ---------- Hero ---------- */
@@ -569,62 +557,298 @@ img {
 
 /* ----------------------------------------------------------------------------Site Footer-------------------------------------------------------------------------------- */
 
+/* Two parts: a 200px band of triangles on top, then a solid orange block holding the links */
 .site-footer {
     position: relative;
-    isolation: isolate;
-    display: grid;
-    place-items: end center;
-    height: 436px;
-    padding-bottom: var(--space-xl);
-}
-
-.site-footer__triangle {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        url("images/footer-desktop-front.svg") left bottom / 57.6% 356px no-repeat,
-        url("images/footer-desktop-back.svg") center bottom / 100% 436px no-repeat;
-}
-
-.site-footer__content p {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 600;
+    padding-top: 200px;
     color: var(--color-black);
+}
+
+.site-footer::before,
+.site-footer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 201px;                  /* 1px overlap so no hairline shows between band and block */
+}
+
+/* Dark slope: bottom-left, top-right, bottom-right */
+.site-footer::before {
+    background: var(--color-orange);
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+/* Light triangle: partway down the left edge, bottom-right, bottom-left */
+.site-footer::after {
+    background: var(--color-orange-light);
+    clip-path: polygon(0 18.5%, 100% 100%, 0 100%);
+}
+
+.site-footer__content {
+    position: relative;
+    padding: var(--space-xl) max(var(--page-gutter), calc((100% - var(--content-max)) / 2)) var(--space-md);
+    background: var(--color-orange-light);
+}
+
+.site-footer__columns {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: var(--space-xl);
+}
+
+.footer-col__title {
+    margin: 0 0 var(--space-xs);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.footer-col__address {
+    margin-bottom: var(--space-xs);
+    font-style: normal;
+    line-height: 1.4;
+}
+
+.footer-col__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.6;
+}
+
+.site-footer a {
+    color: inherit;
+}
+
+.site-footer a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.site-footer__legal {
+    margin: var(--space-md) 0 0;
+    padding-top: var(--space-sm);
+    border-top: 1px solid rgba(0, 0, 0, 0.3);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
 }
 
 
 /* ----------------------------------------------------------------------------Animal Pages -------------------------------------------------------------------------------- */
 
-.komodo-dragon {
-    object-position: top;
+.dossier-styled {
+    position: relative;
+    background: var(--color-cream);
 }
 
-.small-clawed-otter {
-    object-position: top;
-}
-
-.songbird {
-    object-position: top;
-}
-
-.rhinoceros-hornbill {
-    object-position: top;
-}
-
-.giant-gourami {
-    object-position: top;
-}
-
-.dossier-hero__photo {
+/* Slightly darker diagonal band behind the text; header (132px) + hero (260px) + 313px = where it starts */
+.dossier-styled::before {
+    content: "";
     position: absolute;
-    z-index: -2;
+    top: 705px;
+    left: 0;
     width: 100%;
-    height: 70%;
+    height: 1188px;
+    max-height: calc(100% - 705px); /* never runs past the bottom of a short page */
+    z-index: -1;
+    background: var(--color-cream-dark);
+    clip-path: polygon(100% 55.2%, 0 0, 0 81.3%, 34.2% 100%, 100% 74.7%);
+}
+
+.dossier-styled .site-header {
+    background: var(--color-white);
+}
+
+.dossier-styled main {
+    position: relative;
+}
+
+/* ---------- Hero: photo with a white slanted edge ---------- */
+
+.dossier-styled .dossier-hero {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+}
+
+.dossier-styled .dossier-hero__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 75%;
+    transform: scaleX(-1);          /* mirrored, like the Figma frame, so the dragon sits on the left */
+}
+
+.dossier-styled .dossier-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -2px;                /* runs past the bottom (hidden by the hero) so no photo line shows */
+    background: var(--color-white);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* ---------- Name + paw trail, sitting on the white part of the hero ---------- */
+
+.dossier-styled .dossier__title-block {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 260px;
+    padding: 122px 285px 0 0;
+    font-family: var(--font-imprima);
+    text-align: right;
+    pointer-events: none;
+}
+
+.dossier-styled .dossier__name {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 400;
+}
+
+.dossier-styled .dossier__scientific {
+    margin: 4px -95px 0 0;
+    font-size: 25px;
+}
+
+.dossier-styled .dossier__scientific::before { content: "("; }
+.dossier-styled .dossier__scientific::after  { content: ")"; }
+
+.dossier-styled .paw-trail__paw {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    filter: brightness(0);          /* the paw icon is white; this makes it black */
+    transform: rotate(var(--turn, 90deg));
+}
+
+.dossier-styled .paw-trail__paw:nth-child(1)  { left: 55.6%; top: 232px; }
+.dossier-styled .paw-trail__paw:nth-child(2)  { left: 58.3%; top: 216px; }
+.dossier-styled .paw-trail__paw:nth-child(3)  { left: 62.5%; top: 234px; }
+.dossier-styled .paw-trail__paw:nth-child(4)  { left: 65.3%; top: 218px; }
+.dossier-styled .paw-trail__paw:nth-child(5)  { left: 69.4%; top: 232px; }
+.dossier-styled .paw-trail__paw:nth-child(6)  { left: 72.2%; top: 216px; }
+.dossier-styled .paw-trail__paw:nth-child(7)  { right: 164px; top: 200px; --turn: 60deg; }
+.dossier-styled .paw-trail__paw:nth-child(8)  { right: 144px; top: 168px; --turn: 60deg; }
+.dossier-styled .paw-trail__paw:nth-child(9)  { right: 104px; top: 148px; --turn: 60deg; }
+.dossier-styled .paw-trail__paw:nth-child(10) { right: 84px;  top: 116px; --turn: 60deg; }
+.dossier-styled .paw-trail__paw:nth-child(11) { right: 44px;  top: 96px;  --turn: 60deg; }
+.dossier-styled .paw-trail__paw:nth-child(12) { right: 24px;  top: 64px;  --turn: 60deg; }
+
+/* ---------- Body: text sections on the left, cards floated to the right ---------- */
+
+.dossier-styled .dossier {
+    display: flow-root;             /* contains the floated sidebar */
+    padding: 27px 45px var(--space-xl) 31px;
+    font-family: var(--font-imprima);
+}
+
+/* Floating (instead of a grid row span) lets the sidebar be any height without
+   opening gaps between the text sections */
+.dossier-styled .dossier__sidebar,
+.dossier-styled .dossier > .classification-card {
+    float: right;
+    width: 413px;
+    margin: 48px 0 var(--space-lg) var(--space-xl);
+}
+
+.dossier-styled .dossier-section {
+    max-width: 796px;
+    margin-bottom: var(--space-md);
+}
+
+.dossier-styled .dossier-section__heading {
+    margin: 0 0 var(--space-xs);
+    font-size: 40px;
+    font-weight: 400;
+}
+
+.dossier-styled .dossier-section__body {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 24px;
+}
+
+.dossier-styled .dossier-section__body + .dossier-section__body {
+    margin-top: 0.75em;
+}
+
+/* ---------- Quick facts card ---------- */
+
+.dossier-styled .quick-facts {
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md) var(--space-lg) var(--space-sm);
+    border-top: 6px solid var(--color-orange);
+    background: var(--color-white);
+}
+
+.dossier-styled .quick-facts__title {
+    margin: 0 0 var(--space-sm);
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.dossier-styled .fact-list {
+    margin: 0;
+}
+
+.dossier-styled .fact-list dt {
+    font-family: var(--font-inter);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-status-conservation);
+}
+
+.dossier-styled .fact-list dd {
+    margin: 4px 0 var(--space-sm);
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+/* ---------- Classification card ---------- */
+
+.dossier-styled .classification-card {
+    background: var(--color-white);
+}
+
+.dossier-styled .classification-card__photo {
+    width: 100%;
+    height: 279px;
     object-fit: cover;
 }
 
-.page-dossier {
-    
+.dossier-styled .classification-card__body {
+    padding: var(--space-md) var(--space-lg) var(--space-lg) 58px;
 }
+
+.dossier-styled .classification-card__title {
+    margin: 0 0 var(--space-sm);
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.dossier-styled .classification-list {
+    margin: 0;
+    padding-left: 43px;
+    font-size: 24px;
+}
+
+.dossier-styled .classification-list div {
+    display: flex;
+    gap: 0.3em;
+}
+
+.dossier-styled .classification-list dt::after {
+    content: ":";
+}
+
+.dossier-styled .classification-list dd {
+    margin: 0;
+}
+
